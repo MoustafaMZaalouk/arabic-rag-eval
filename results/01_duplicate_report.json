@@ -1,0 +1,84 @@
+{
+  "passage_unit": "context string attached to each question as distributed upstream (not re-chunked)",
+  "dedup_rule": "punctuation-stripping normalizer (src/arabic_norm.py); multi-source passages stored once, never excluded",
+  "passages_per_source": {
+    "arcd": 460,
+    "tydiqa": 842,
+    "mlqa": 439
+  },
+  "total_unique_passages": 1739,
+  "multi_source_passages": 2,
+  "multi_source_disclosure": [
+    {
+      "pid": "p_8404c905876d",
+      "sources": [
+        "arcd",
+        "tydiqa"
+      ],
+      "title": "مانشستر يونايتد",
+      "text_preview": "نادي مانشستر يونايتد لكرة القدم ويعرف رسمياً باسم مانشستر يونايتد هو نادي كرة قدم إنجليزي يعد من أعرق أندية العالم وأميزها وواحداً من أنجح الفرق الإنجليزية والع"
+    },
+    {
+      "pid": "p_da94751c88f1",
+      "sources": [
+        "arcd",
+        "tydiqa"
+      ],
+      "title": "مانشستر يونايتد",
+      "text_preview": "تأسس نادي مانشستر يونايتد في 1 مارس 1878م وكان يسمى النادي آنذاك باسم نويتن هيث \"سكة حديد لانكشاير ويوركشاير\" وتم تأسيسه من قبل مجموعة من عمال سكة حديد في مانشس"
+    }
+  ],
+  "pairwise_overlap": [
+    {
+      "pair": [
+        "arcd",
+        "tydiqa"
+      ],
+      "shared_passages": 2,
+      "pct_of_arcd": 0.43,
+      "pct_of_tydiqa": 0.24,
+      "questions_in_arcd_with_shared_gold": 6,
+      "questions_in_tydiqa_with_shared_gold": 2
+    },
+    {
+      "pair": [
+        "arcd",
+        "mlqa"
+      ],
+      "shared_passages": 0,
+      "pct_of_arcd": 0.0,
+      "pct_of_mlqa": 0.0,
+      "questions_in_arcd_with_shared_gold": 0,
+      "questions_in_mlqa_with_shared_gold": 0
+    },
+    {
+      "pair": [
+        "tydiqa",
+        "mlqa"
+      ],
+      "shared_passages": 0,
+      "pct_of_tydiqa": 0.0,
+      "pct_of_mlqa": 0.0,
+      "questions_in_tydiqa_with_shared_gold": 0,
+      "questions_in_mlqa_with_shared_gold": 0
+    }
+  ],
+  "mlqa_test_holdout_leakage": {
+    "note": "pool passages also present in the untouched MLQA Arabic test split (holdout), by contributing source",
+    "by_source": {
+      "arcd": 2,
+      "tydiqa": 3,
+      "mlqa": 0
+    }
+  },
+  "tydi_filter_counts": {
+    "validation": {
+      "all_rows": 5077,
+      "arabic_rows": 921
+    },
+    "train": {
+      "all_rows": 49881,
+      "arabic_rows": 14805
+    }
+  }
+}

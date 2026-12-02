@@ -1,0 +1,78 @@
+{
+ "arms": {
+  "sentence200": {
+   "answer_survival": {
+    "arcd": {
+     "answer_inside_a_gold_chunk": 1395,
+     "questions": 1395
+    },
+    "mlqa": {
+     "answer_inside_a_gold_chunk": 517,
+     "questions": 517
+    },
+    "tydiqa": {
+     "answer_inside_a_gold_chunk": 921,
+     "questions": 921
+    }
+   },
+   "chunks": 1895,
+   "gold_chunks_per_question_max": 6,
+   "words_max": 200,
+   "words_median": 71
+  },
+  "whole": {
+   "answer_survival": {
+    "arcd": {
+     "answer_inside_a_gold_chunk": 1395,
+     "questions": 1395
+    },
+    "mlqa": {
+     "answer_inside_a_gold_chunk": 517,
+     "questions": 517
+    },
+    "tydiqa": {
+     "answer_inside_a_gold_chunk": 921,
+     "questions": 921
+    }
+   },
+   "chunks": 1739,
+   "gold_chunks_per_question_max": 1,
+   "words_max": 794,
+   "words_median": 70
+  },
+  "window200": {
+   "answer_survival": {
+    "arcd": {
+     "answer_inside_a_gold_chunk": 1395,
+     "questions": 1395
+    },
+    "mlqa": {
+     "answer_inside_a_gold_chunk": 517,
+     "questions": 517
+    },
+    "tydiqa": {
+     "answer_inside_a_gold_chunk": 921,
+     "questions": 921
+    }
+   },
+   "chunks": 1934,
+   "gold_chunks_per_question_max": 7,
+   "words_max": 200,
+   "words_median": 78.0
+  }
+ },
+ "long_passages": {
+  "count": 119,
+  "definition": "passages that split into more than one chunk in any arm",
+  "identical_across_arms_share": 0.9316,
+  "questions_with_long_gold": 209,
+  "questions_with_long_gold_by_source": {
+   "arcd": 81,
+   "mlqa": 92,
+   "tydiqa": 36
+  },
+  "share_of_passages": 0.0684
+ },
+ "passages": 1739,
+ "questions": 2833
+}

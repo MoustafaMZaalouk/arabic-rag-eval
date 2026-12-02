@@ -1,0 +1,6 @@
+# never commit data, weights, caches (pipeline downloads/builds them)
+data/
+results/embed_cache/
+results/encode_timing.jsonl
+__pycache__/
+*.pyc
