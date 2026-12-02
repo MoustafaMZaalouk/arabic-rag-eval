@@ -226,7 +226,14 @@ for arm, tag, n in [('whole', 'WHOLE', 1739), ('window200', 'WIN', 1934), ('sent
     p09[f'RAM_{tag}_MB'] = f"{row['peak_mb']:.0f}"
 p09['MEDIAN_TEXT_S'] = f'{median_text_s:.3f}'
 # dense index build times: measured now from cached vectors (same machine)
-enc_mod.set_embedder(lambda m, k, t: [[0.0] * 384 for _ in t], name='measure', model='*')
+def _cache_only_guard(model, kind, texts):
+    """Cache-only mode: ANY call means a text is missing from the encode-once
+    cache. Hard-fail instead of silently writing zero vectors (which would
+    also poison the cache). Run the stage-2 pipeline to complete the cache."""
+    raise RuntimeError('encode cache miss in cache-only mode: %d texts '
+                       '(e.g. %r) - run the stage-2 pipeline first'
+                       % (len(texts), texts[0][:60]))
+enc_mod.set_embedder(_cache_only_guard, name='cache-only', model='*')
 for arm, tag, n in [('whole', 'WHOLE', 1739), ('window200', 'WIN', 1934), ('sentence200', 'SENT', 1895)]:
     chunks, _ = chunking.build_chunk_corpus(corpus, arm)
     ids = sorted(chunks)

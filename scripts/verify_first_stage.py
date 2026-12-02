@@ -35,7 +35,14 @@ bm25_lists = {q['qid']: [pid for pid, _s in dense_index.collapse_to_parents(
     bm.search(q['question'], k=K * 4), parent_of, K)] for q in questions}
 
 # --- e5 re-derivation from the encode-once cache (no re-encoding) ---
-encode.set_embedder(lambda m, k, t: [[0.0] * 384 for _ in t], name='cache-only', model='*')
+def _cache_only_guard(model, kind, texts):
+    """Cache-only mode: ANY call means a text is missing from the encode-once
+    cache. Hard-fail instead of silently writing zero vectors (which would
+    also poison the cache). Run the stage-2 pipeline to complete the cache."""
+    raise RuntimeError('encode cache miss in cache-only mode: %d texts '
+                       '(e.g. %r) - run the stage-2 pipeline first'
+                       % (len(texts), texts[0][:60]))
+encode.set_embedder(_cache_only_guard, name='cache-only', model='*')
 MODEL = 'multilingual-e5-small'
 cache = str(ROOT / 'results' / 'embed_cache')
 doc_vecs = encode.encode_texts(MODEL, [chunks[i]['text'] for i in ids], cache, 'passage')
