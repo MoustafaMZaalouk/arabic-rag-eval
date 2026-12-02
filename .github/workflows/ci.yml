@@ -16,3 +16,5 @@ jobs:
         run: python -m tests.smoke_test
       - name: Stage-2 offline smoke test (fake embedder + interface + templates)
         run: python -m tests.smoke_test_stage2
+      - name: Stage-3 offline smoke test (fake reranker + RRF + templates)
+        run: python -m tests.smoke_test_stage3
