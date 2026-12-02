@@ -17,6 +17,7 @@ passage and its ranks, so every count is reproducible from committed files.
 import csv
 import json
 import math
+import random
 import os
 import sys
 from collections import defaultdict
@@ -251,3 +252,57 @@ def first_stage_vs_final(rows):
     for qid, r in rows.items():
         out[qid] = (r.get('rank_first_stage'), r.get('rank_final'))
     return out
+
+
+# ---------- deep first-stage recall (k > 10) ----------
+
+def recall_at(ranks, k):
+    """Fraction of questions with a gold hit at rank <= k (None = miss).
+    Works for any k, so deep first-stage rank files (top-20/50) use the same
+    definition as the top-10 headline."""
+    n = len(ranks)
+    if n == 0:
+        return None
+    return round(sum(1 for r in ranks.values() if r is not None and r <= k) / n, 4)
+
+
+def recall_deep_report(ranks, questions, ks=(5, 10, 20, 50)):
+    """Per-source and pooled recall at several depths, for the re-derived
+    first-stage rankings (Hesham stage-3 call 1: Recall@20 and @50 per source)."""
+    source_of = {q['qid']: q['source'] for q in questions}
+    by_src = defaultdict(dict)
+    for qid, r in ranks.items():
+        by_src[source_of[qid]][qid] = r
+    out = {s: {('recall@%d' % k): recall_at(r, k) for k in ks}
+           for s, r in sorted(by_src.items())}
+    out['pooled'] = {('recall@%d' % k): recall_at(ranks, k) for k in ks}
+    return out
+
+
+# ---------- taxonomy labeling sample (fixed before results are seen) ----------
+
+def stratified_sample(rows, key_fn, n, seed):
+    """Deterministic stratified sample of question rows for the labeling pass.
+
+    rows: iterable of dicts (must contain 'qid'). key_fn(row) -> stratum.
+    n: total sample size, allocated proportionally by largest remainder.
+    seed: pinned int. Selection per stratum uses Random(f'{seed}:{stratum}')
+    over qids sorted ascending, so the sample is fixed the moment this is
+    committed and does not depend on dict or file ordering. Returns qids
+    sorted. Commit the call (strata, n, seed) BEFORE results are seen.
+    """
+    strata = defaultdict(list)
+    for r in rows:
+        strata[key_fn(r)].append(r['qid'])
+    total = sum(len(v) for v in strata.values())
+    raw = {k: n * len(v) / total for k, v in strata.items()}
+    alloc = {k: int(math.floor(x)) for k, x in raw.items()}
+    for k, _ in sorted(((k, raw[k] - alloc[k]) for k in raw),
+                       key=lambda t: (-t[1], t[0]))[:n - sum(alloc.values())]:
+        alloc[k] += 1
+    out = []
+    for k in sorted(alloc):
+        qids = sorted(strata[k])
+        take = min(alloc[k], len(qids))
+        out.extend(random.Random('%s:%s' % (seed, k)).sample(qids, take))
+    return sorted(out)
