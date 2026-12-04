@@ -136,8 +136,9 @@ RRF(BM25, e5, k=60) control without reranking, not against e5 alone:
 RRF -> rerank reaches pooled R@10 **0.9358** and MRR@10 **0.8255** vs the
 control's 0.9125 / 0.7509 (R@10 delta +0.0233, 95% CI [+0.0159, +0.0307],
 sign test 89 wins / 23 losses, p = 2.4e-10; MRR@10 +0.0747; R@1 +0.0974).
-Fusion alone adds +0.0124 R@10 over e5, about half of RRF -> rerank's total
-edge over e5. BM25 -> rerank stays below the e5 first stage on R@10
+Fusion alone adds +0.0124 R@10 over e5 (95% CI [+0.0028, +0.0219]),
+about a third (+0.0124 of +0.0357) of RRF -> rerank's edge over e5; the
+rest comes from reranking (+0.0233 over the RRF control). BM25 -> rerank stays below the e5 first stage on R@10
 (-0.0349, CI [-0.0473, -0.0222]) - negative result reported as-is. Per
 source: ARCD and MLQA gain most; TyDiQA shows no gain or a marginal loss;
 MLQA remains hardest (RRF -> rerank R@10 0.8317). Truncation: 3.75% of
@@ -146,7 +147,9 @@ pairs exceed 512 tokens. Gold outside first-stage top 20: BM25 12.9%, e5
 limit); first-stage Recall@50 is reported as the ceiling instead.
 Efficiency: results/13_stage3_efficiency.md. The reranker was trained on
 machine-translated mMARCO and is out-of-domain for Arabic Wikipedia QA;
-Arabic quality is established by this repo's own measurements. MLQA test
+Arabic is listed among the card's languages. Arabic quality is measured
+only on this repo's pool and question sets (3 public Wikipedia-based QA
+sets); it is not claimed beyond them. MLQA test
 remains untouched.
 
 ## Roadmap

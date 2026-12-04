@@ -13,10 +13,11 @@ limit). One reranker only; these results say nothing about rerankers in
 general. Model-card licence: `license: apache-2.0` (verbatim), card at the
 pinned revision
 https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/raw/1427fd652930e4ba29e8149678df786c240d8825/README.md
-(checked 4 Dec 2026). Arabic is in the card's language list; the model was
-trained on machine-translated mMARCO, so it is out-of-domain for Arabic
-Wikipedia QA and its Arabic quality is established only by the measurements
-below, not by the card.
+(checked 4 Dec 2026). Arabic is listed among the card's languages. The
+model was trained on machine-translated mMARCO, so it is out-of-domain for
+Arabic Wikipedia QA. Arabic quality is measured only on this repo's pool
+and question sets (3 public Wikipedia-based QA sets); it is not claimed
+beyond them.
 
 Statistics: paired bootstrap, 10,000 resamples, seed 20261202; two-sided
 sign test on per-question R@10 differences where reported.
@@ -53,9 +54,10 @@ First stages alone (same pool, from the committed stage-1/2 results):
   The R@10 gains are small, because a reranker can only reorder what the
   first stage already retrieved.
 - The reranker effect is measured against the RRF control, not against e5
-  alone. Fusion by itself adds +0.0124 R@10 over e5, about half of
-  RRF -> rerank's total edge over e5; the remaining +0.0233 is the
-  reranker's contribution on top of fusion.
+  alone. Fusion alone adds +0.0124 R@10 over e5 (95% CI
+  [+0.0028, +0.0219]), about a third (+0.0124 of +0.0357) of RRF ->
+  rerank's edge over e5; the rest comes from reranking (+0.0233 over the
+  RRF control).
 - BM25 -> rerank stays below the e5 first stage on R@10 (-0.0349,
   95% CI [-0.0473, -0.0222]). Negative result, reported as-is.
 - Per source: ARCD and MLQA gain most. TyDiQA shows no gain or a marginal
@@ -71,13 +73,13 @@ First stages alone (same pool, from the committed stage-1/2 results):
 - First-stage ceilings (results/first_stage_depth.json, re-derived from the
   BM25 index and the e5 embedding cache; the re-derived top-10 matches the
   committed stage-2 rank files for all 2,833 questions on both retrievers):
-  Recall@20 = 0.8712 (BM25) / 0.9245 (e5); Recall@50 = 0.9040 (BM25) /
-  0.9506 (e5).
+  Recall@20 = 0.8712 (BM25) / 0.9245 (e5) / 0.9478 (RRF); Recall@50 =
+  0.9040 (BM25) / 0.9506 (e5) / 0.9672 (RRF).
 - N=50 depth sensitivity was not run (compute and time limit: the build
   sandbox pauses between calls). First-stage Recall@50 is reported as the
   ceiling instead. Recall@50 minus Recall@20 is +3.3 (BM25), +2.6 (e5),
-  +1.9 (RRF) points, so extra depth could add at most that much; the gain
-  actually realised at N=50 is unknown. Reranker pair scores come from one
+  +1.9 (RRF) points, so extra depth could add at most that much recall;
+  the gain actually realised at N=50 is unknown. Reranker pair scores come from one
   configuration: mmarco-mMiniLMv2-L12-H384-v1 @1427fd65, fp32 ONNX,
   104,454 pairs, no quantization.
 
@@ -88,5 +90,5 @@ data and caches (pair-score cache keyed by model revision + query hash +
 passage hash, so re-runs only re-score what changed). The offline smoke
 test `python -m tests.smoke_test_stage3` uses a fake reranker and needs no
 downloads or model weights; it also runs in CI. Efficiency measurements:
-results/13_stage3_efficiency.md. The failure taxonomy
-(results/14_failure_taxonomy.md) is added after the human labelling pass.
+results/13_stage3_efficiency.md. The failure taxonomy report is to be
+added after the labelling pass.

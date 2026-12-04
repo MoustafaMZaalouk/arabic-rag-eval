@@ -27,5 +27,19 @@
    "tydiqa": 0.9935,
    "pooled": 0.9506
   }
+ },
+ "rrf": {
+  "recall@20": {
+   "arcd": 0.957,
+   "mlqa": 0.8588,
+   "tydiqa": 0.9837,
+   "pooled": 0.9478
+  },
+  "recall@50": {
+   "arcd": 0.9706,
+   "mlqa": 0.9091,
+   "tydiqa": 0.9946,
+   "pooled": 0.9672
+  }
  }
 }
