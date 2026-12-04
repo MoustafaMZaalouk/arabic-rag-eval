@@ -1,0 +1,7 @@
+{
+ "pairs": 104454,
+ "over_512_tokens": 3920,
+ "token_truncation_rate": 0.0375,
+ "max_seq_tokens": 512,
+ "note": "recomputed on the final N=20 pair set (bm25_rr, e5_rr, rrf_rr union); the earlier 2.3% was on the 141,300-pair union incl. N=50 and is superseded"
+}

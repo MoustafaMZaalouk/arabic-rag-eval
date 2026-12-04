@@ -16,6 +16,7 @@ and tolerates it being absent during early testing.
 from __future__ import annotations
 
 import hashlib
+import os
 import time
 from pathlib import Path
 
@@ -100,11 +101,17 @@ def score_pairs(model: str, pairs: list, cache_dir: str, batch_size: int = 8) ->
     for i, (q, p) in enumerate(pairs):
         h = hashlib.sha256(('%s\x00%s' % (q, p)).encode('utf-8')).hexdigest()
         f = cdir / ('%s.npy' % h)
+        hit = False
         if f.exists():
             import numpy as np
-            scores[i] = float(np.load(f))
-            STATS['cache_hits'] += 1
-        else:
+            try:
+                scores[i] = float(np.load(f))
+                hit = True
+                STATS['cache_hits'] += 1
+            except Exception:
+                # a killed process can leave a truncated .npy; re-score it
+                STATS['truncated_cache_entries'] = STATS.get('truncated_cache_entries', 0) + 1
+        if not hit:
             miss_i.append(i)
             miss_p.append((q, p))
     import numpy as np
@@ -116,7 +123,11 @@ def score_pairs(model: str, pairs: list, cache_dir: str, batch_size: int = 8) ->
         STATS['scored_pairs'] += len(bp)
         for i, orig_i in enumerate(bi):
             h = hashlib.sha256(('%s\x00%s' % bp[i]).encode('utf-8')).hexdigest()
-            np.save(cdir / ('%s.npy' % h), np.asarray(got[i], dtype=np.float32))
+            # atomic write: a killed run must never leave a truncated score file
+            tmp = cdir / ('%s.tmp%d' % (h, os.getpid()))
+            with open(tmp, 'wb') as fh:
+                np.save(fh, np.asarray(got[i], dtype=np.float32))
+            os.replace(tmp, cdir / ('%s.npy' % h))
             scores[orig_i] = float(got[i])
     return scores
 

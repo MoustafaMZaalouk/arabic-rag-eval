@@ -4,3 +4,6 @@ results/embed_cache/
 results/encode_timing.jsonl
 __pycache__/
 *.pyc
+
+results/rerank_cache/
+models/

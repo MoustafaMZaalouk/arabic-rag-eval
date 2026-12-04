@@ -1,0 +1,5 @@
+{"arm": "bm25_rr", "N": 20, "questions": 2833, "pairs_reranked_per_q": 20, "assemble_seconds": 2.2, "gold_outside_first_stage_top20": 0.1288}
+{"arm": "e5_rr", "N": 20, "questions": 2833, "pairs_reranked_per_q": 20, "assemble_seconds": 12.5, "gold_outside_first_stage_top20": 0.0755}
+{"arm": "rrf", "N": 20, "questions": 2833, "pairs_reranked_per_q": 0, "assemble_seconds": 0.0, "gold_outside_first_stage_top20": 0.0522}
+{"arm": "rrf_rr", "N": 20, "questions": 2833, "pairs_reranked_per_q": 20, "assemble_seconds": 4.5, "gold_outside_first_stage_top20": 0.0522}
+{"machine": "Linux-7.3.4-x86_64-with-glibc2.35", "python": "3.10.12", "cpu_count": 1, "peak_rss_mb_assembly": 201.3, "rerank_stats": {"scored_pairs": 0, "cache_hits": 169353, "score_seconds": 0.0}, "model_size_bytes": 470883696, "note": "per-pair model latency measured live in the scoring pass (rerank.STATS.score_seconds / scored_pairs); assembly reads cache"}

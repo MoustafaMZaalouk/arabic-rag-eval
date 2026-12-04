@@ -1,0 +1,11 @@
+{
+ "sample_pairs": 160,
+ "sampling": "random.seed(20261202) over the 104,454 N=20 pairs, unsorted, batch 8",
+ "ms_per_pair": 179.3,
+ "peak_rss_mb": 1275.0,
+ "note": "unsorted random batches; length-sorted production scoring was faster on short pairs and slower on long ones (240 longest pairs: 256 ms/pair)",
+ "production_scoring_observed": "Dec 2-4 run log: ~28 pairs/s (~36 ms/pair) on the shortest length-sorted pairs, falling to 400-800 pairs per ~100 s call (~125-250 ms/pair) on the longest; no complete per-pair log was kept, so no single mean is claimed",
+ "batch_size": 8,
+ "cpu_count": 1,
+ "model_size_bytes": 470883696
+}
