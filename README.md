@@ -125,9 +125,34 @@ Examples: results/08_examples_stage2.md. Plain-language summary:
 results/11_stage2_explainer_ar.md. bge-m3 was dropped and e5-base skipped for
 RAM (1 vCPU / ~1 GB class machine); reasons recorded in the results.
 
+## Stage 3 results (cross-encoder reranking)
+
+Headline (results/12_stage3_headline.md): reranking the first-stage top-20
+with mmarco-mMiniLMv2-L12-H384-v1 (@1427fd65, fp32 ONNX, license:
+apache-2.0 per the live model card, checked 4 Dec 2026) improves ranking
+at the top - Recall@1 and MRR@10 rise on every arm - while Recall@10 gains
+are small. The reranker effect is measured against the mandatory
+RRF(BM25, e5, k=60) control without reranking, not against e5 alone:
+RRF -> rerank reaches pooled R@10 **0.9358** and MRR@10 **0.8255** vs the
+control's 0.9125 / 0.7509 (R@10 delta +0.0233, 95% CI [+0.0159, +0.0307],
+sign test 89 wins / 23 losses, p = 2.4e-10; MRR@10 +0.0747; R@1 +0.0974).
+Fusion alone adds +0.0124 R@10 over e5, about half of RRF -> rerank's total
+edge over e5. BM25 -> rerank stays below the e5 first stage on R@10
+(-0.0349, CI [-0.0473, -0.0222]) - negative result reported as-is. Per
+source: ARCD and MLQA gain most; TyDiQA shows no gain or a marginal loss;
+MLQA remains hardest (RRF -> rerank R@10 0.8317). Truncation: 3.75% of
+pairs exceed 512 tokens. Gold outside first-stage top 20: BM25 12.9%, e5
+7.6%, RRF 5.2%. N=50 depth sensitivity was not run (compute and time
+limit); first-stage Recall@50 is reported as the ceiling instead.
+Efficiency: results/13_stage3_efficiency.md. The reranker was trained on
+machine-translated mMARCO and is out-of-domain for Arabic Wikipedia QA;
+Arabic quality is established by this repo's own measurements. MLQA test
+remains untouched.
+
 ## Roadmap
 
 - **M1 (this)**: verified data, canonical gold-passage pool, BM25 baseline, duplicate + leakage gate
 - **M1.5 (done, results/06-11)**: dense baseline (multilingual-e5-small fp32, exact cosine) vs BM25 with bootstrap CIs + sign test; chunking ablation (whole / window200 / sentence200, collapsed passage-level headline); strict per-set pool sensitivity; measured efficiency incl. peak RSS
+- **M1.75 (results/12-13)**: cross-encoder reranking (mmarco-mMiniLMv2-L12-H384-v1, fp32) over BM25 / e5 / RRF first stages, with the mandatory RRF-without-rerank control, bootstrap CIs and sign tests; failure taxonomy follows after the human labelling pass
 - **M2**: Wikipedia-scale passage pool (Arabic Wikipedia, pinned dated dump, CC BY-SA), harder open-domain setting
 - **M3+**: generation-side evaluation, MLQA test holdout evaluation
