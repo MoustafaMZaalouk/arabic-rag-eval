@@ -21,7 +21,7 @@ Contract implemented here:
   n=20). Category names are sampling.CATEGORIES exactly. This module never
   assigns labels: it consumes label files (results/15, results/16) and
   computes counts / agreement only.
-- CSVs: results/15_failure_taxonomy.csv and results/16_taxonomy_moustafa.csv
+- CSVs: results/15_failure_taxonomy.csv and results/16_taxonomy_annotator_a_raw.csv
   share the schema qid,source,gold_rank_bm25,gold_rank_e5,gold_rank_best_arm,
   category,reason.
 - Templates templates/stage3/{12,13,14}.md are filled by the mapping builders
@@ -308,8 +308,9 @@ def _rank_cell(r):
 
 
 def write_taxonomy_csv(path, labeled, bm25_first, e5_first, best_final):
-    """results/15_failure_taxonomy.csv (and results/16_taxonomy_moustafa.csv
-    with the Moustafa subset). labeled: [(qid, source, category, reason)]
+    """results/15_failure_taxonomy.csv (and results/16_taxonomy_annotator_a_raw.csv
+    for annotator A's 20-question subset). labeled: [(qid, source, category,
+    reason)]; the labels are two AI annotators', not the repository owner's.
     with category in sampling.CATEGORIES. Exact schema per the interface
     contract. Never invent labels: this only writes labels given to it."""
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -456,7 +457,8 @@ _CAT_TOKEN = {"a_gold_too_narrow": "A", "b_underspecified": "B",
 def build_taxonomy_mapping(pop_n, sample_labels, moustafa_labels=None):
     """Tokens for templates/stage3/14_failure_taxonomy.md. sample_labels:
     {qid: category} for the frozen sample; moustafa_labels: {qid: category}
-    for his subset (agreement cells fill 'pending' until his labels land)."""
+    for annotator A's subset. The labels are two AI annotators', not the
+    repository owner's."""
     stats = taxonomy_stats(sample_labels)
     m = {"POP_N": str(pop_n), "SAMPLE_N": str(stats["n"])}
     for cat in CATEGORIES:

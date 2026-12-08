@@ -88,8 +88,9 @@ Arms (passage-level, whole-passage arm only):
 - `sampling.stratified_sample(items, total=100, seed=20261202)` - items are
   (qid, source); largest-remainder proportional allocation, hash-ordered
   deterministic draw, same input -> same output.
-- `sampling.moustafa_subset(sample)` - the deterministic 20-question subset
-  Moustafa labels himself.
+- `sampling.moustafa_subset(sample)` - the deterministic 20-question subset.
+  The function name and the `moustafa20` salt are historical: they name the
+  sample, not a label set. The labels are two AI annotators', not the owner's.
 - `sampling.agreement(labels_a, labels_b)` - percent agreement + n.
 - `sampling.CATEGORIES`: a_gold_too_narrow, b_underspecified,
   c_lexical_morphological, d_near_duplicate, e_entity_number, f_other.
@@ -100,8 +101,9 @@ Arms (passage-level, whole-passage arm only):
   (the stage-2 headline retriever); CIs on pooled Recall@10 delta; no
   "better" without a CI. Negative results reported as-is.
 - Taxonomy stats: category counts over the labeled sample with the
-  sample-size caveat; agreement between team labels and Moustafa's
-  20-question subset (percent agreement; report n).
+  sample-size caveat; agreement between annotator A's and annotator B's
+  independent label sets on the 20-question subset (percent agreement;
+  report n).
 
 ## Failure taxonomy (Rana sample design, Mona CSV/stats)
 
@@ -116,10 +118,18 @@ Arms (passage-level, whole-passage arm only):
   (e) entity/number confusion, (f) other.
 - Committed CSV `results/15_failure_taxonomy.csv`:
   `qid,source,gold_rank_bm25,gold_rank_e5,gold_rank_best_arm,category,reason`
-  (reason = one line). Labels are by the TEAM - the results page says so and
-  reports counts with the n=100 caveat.
-- `results/16_taxonomy_moustafa.csv`: Moustafa's own labels for a
-  20-question subset (same schema); agreement reported on the results page.
+  (reason = one line). This is the reconciled consensus set; labels are by
+  two AI annotators working with the author, the results page says so, and
+  counts are reported with the n=20 caveat.
+- `results/16_taxonomy_annotator_a_raw.csv`: annotator A's raw labels for the
+  20-question subset (same schema).
+- `results/17_taxonomy_annotator_b_raw.csv`: annotator B's independent raw
+  labels for the same 20 questions (same schema); the pre-rule agreement
+  figure is reported on the results page and recomputable from 16 and 17.
+- `results/labels/`: the annotation instrument each annotator worked from
+  (question, answers, gold, retrieved top-10 per arm) as `annotator_a_raw.csv`,
+  `annotator_b_raw.csv` and `consensus.csv`, plus `referent_coding.csv`, the
+  row-level (i)/(ii)/(iii) referent coding of all 20 questions.
 
 ## Templates (integration agent) -> rendered by scripts only
 

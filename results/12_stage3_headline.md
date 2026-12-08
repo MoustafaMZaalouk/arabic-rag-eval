@@ -90,5 +90,4 @@ data and caches (pair-score cache keyed by model revision + query hash +
 passage hash, so re-runs only re-score what changed). The offline smoke
 test `python -m tests.smoke_test_stage3` uses a fake reranker and needs no
 downloads or model weights; it also runs in CI. Efficiency measurements:
-results/13_stage3_efficiency.md. The failure taxonomy report is to be
-added after the labelling pass.
+results/13_stage3_efficiency.md. The failure taxonomy is a pilot on 20 questions labelled by two AI annotators, disclosed in the README stage 3 section and reported in results/14_failure_taxonomy.md.
