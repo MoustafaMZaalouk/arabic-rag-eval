@@ -1,5 +1,7 @@
 # arabic-rag-eval
 
+[![ci](https://github.com/MoustafaMZaalouk/arabic-rag-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/MoustafaMZaalouk/arabic-rag-eval/actions/workflows/ci.yml)
+
 Rigorous, reproducible evaluation of retrieval for Arabic question answering
 (a RAG retrieval stage). Milestone 1 builds a BM25 lexical baseline over the
 gold-passage pools of three public Arabic QA sets and reports Recall@5,
