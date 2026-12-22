@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install smoke-test dependencies
+        run: python -m pip install --upgrade pip numpy
       - name: M1 offline smoke test (index + duplicate gate + eval invariants)
         run: python -m tests.smoke_test
       - name: Stage-2 offline smoke test (fake embedder + interface + templates)
